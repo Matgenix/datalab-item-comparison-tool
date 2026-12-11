@@ -10,7 +10,7 @@ Item comparison is trusted in-process Python and JavaScript, not a sandbox.
 Review the source, dependencies, frontend lockfile, compiled bundle,
 maintainers, and release provenance before every installation or upgrade.
 
-The provider's three routes are automatically browser-authenticated:
+The provider's three data routes are automatically browser-authenticated:
 
 - `GET /tools/plugins/item-comparison/capabilities`
 - `POST /tools/plugins/item-comparison/previews`

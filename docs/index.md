@@ -12,10 +12,9 @@ Choose either entry point:
 - Select 2–20 rows in Samples, Inventory, or the items in a collection, then
   choose **Compare selected**. The action is not available in Equipment.
 
-You can add or remove items at any time, up to a total of 20. The ordered
-refcodes remain in the page URL, so you can bookmark the comparison or share it
-with another user. The recipient sees only items their own datalab account can
-access.
+You can add or remove items at any time, up to a total of 20. After you edit
+the selection, reopening or sharing the page URL may fail to restore the
+comparison. If that happens, start a new comparison and select the items again.
 
 ## Compare metadata
 

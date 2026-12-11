@@ -668,7 +668,7 @@
 					"aria-hidden": "true"
 				}, " ▦ ", -1),
 				(0, vue.createElementVNode)("h2", { class: "h5" }, " Nothing to compare yet ", -1),
-				(0, vue.createElementVNode)("p", { class: "text-muted mb-0" }, " Use the search box above to add items. Their refcodes will remain in the page URL, so the comparison can be bookmarked or shared with another authorized user. ", -1)
+				(0, vue.createElementVNode)("p", { class: "text-muted mb-0" }, " Use the search box above to add items. ", -1)
 			])])) : ((0, vue.openBlock)(), (0, vue.createElementBlock)(vue.Fragment, { key: 5 }, [(0, vue.createElementVNode)("section", _hoisted_13, [(0, vue.createElementVNode)("header", _hoisted_14, [
 				(0, vue.createElementVNode)("button", {
 					type: "button",

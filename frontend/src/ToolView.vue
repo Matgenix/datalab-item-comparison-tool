@@ -91,8 +91,7 @@
         Nothing to compare yet
       </h2>
       <p class="text-muted mb-0">
-        Use the search box above to add items. Their refcodes will remain in the page URL, so the
-        comparison can be bookmarked or shared with another authorized user.
+        Use the search box above to add items.
       </p>
     </div>
 
