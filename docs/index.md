@@ -5,12 +5,12 @@ one permission-aware view.
 
 ## Start a comparison
 
-Choose either entry point:
+Open the tool in either of these ways:
 
 - Open **Tools** and choose **Item comparison**, then use **Add an item to
   compare** to search for samples, starting materials, or cells.
 - Select 2–20 rows in Samples, Inventory, or the items in a collection, then
-  choose **Compare selected**. The action is not available in Equipment.
+  choose **Compare selected** from the **Actions** menu.
 
 You can add or remove items at any time, up to a total of 20. After you edit
 the selection, reopening or sharing the page URL may fail to restore the
@@ -48,7 +48,7 @@ the [operations guide](operations.md#request-limits).
 
 ## Getting help
 
-If the tool is absent from the complete Tools catalog, ask the deployment
-administrator whether the plugin is installed and enabled. Administrators
-should follow the repository's
+If the tool is absent from **Tools → All tools**, ask the deployment
+administrator whether the plugin is installed and the tool is enabled.
+Administrators can follow the repository's
 [installation guide](https://github.com/Matgenix/datalab-item-comparison-tool/blob/main/INSTALL.md).

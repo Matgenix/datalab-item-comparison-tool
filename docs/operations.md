@@ -6,20 +6,21 @@ first.
 
 ## Trust and permissions
 
-Item comparison is trusted in-process Python and JavaScript, not a sandbox.
-Review the source, dependencies, frontend lockfile, compiled bundle,
-maintainers, and release provenance before every installation or upgrade.
+The tool provider runs trusted Python in the datalab API. The compiled frontend
+bundle runs in the signed-in datalab webapp. Review the source, dependencies,
+frontend lockfile, bundle, maintainers, and release provenance before each
+installation or upgrade.
 
-The provider's three data routes are automatically browser-authenticated:
+The provider uses the default browser authentication policy for its frontend
+bundle and these data routes:
 
 - `GET /tools/plugins/item-comparison/capabilities`
 - `POST /tools/plugins/item-comparison/previews`
 - `POST /tools/plugins/item-comparison/overlay`
 
-Route authentication does not replace object-level authorization. The server
-reloads every requested item and block through the current user's normal read
-filter. Preview generation uses copied block configuration and does not persist
-regenerated state.
+The server loads every requested item and block through the current user's
+read filter. Preview generation uses copied block configuration and does not
+persist regenerated state.
 
 ## Request limits
 

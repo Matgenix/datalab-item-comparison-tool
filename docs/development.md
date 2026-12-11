@@ -1,19 +1,18 @@
 # Development
 
-Item comparison is an in-app tool discovered through the `pydatalab.tools`
-entry-point group. Its frontend uses SDK version 1 for host components,
-permission-aware API requests, navigation, dialogs, and selected-refcode query
-parameters. The generic architecture and release workflow are documented in
-datalab's
+The datalab API discovers the Item comparison tool provider through the
+`pydatalab.tools` entry point group. The frontend bundle uses version 1 of
+the frontend SDK for host components, authenticated API requests, navigation,
+dialogs, and selected item refcodes. See the architecture and release
+workflow in datalab's
 [tool plugin development guide](https://docs.datalab-org.io/en/latest/plugin-development/tool-plugin/).
 
 ## Permission boundary
 
-The frontend sends block references to the provider's protected preview and
-overlay routes. Each route reloads the item and block under the current user's
-read filter before processing it. Keep that lookup in place for every new
-server-side operation; an authenticated route alone does not authorize an
-arbitrary item or database query.
+The frontend calls the provider's browser-authenticated preview and overlay
+routes with block references. Each route loads the item and block under the
+current user's read filter before processing them. Apply the same permission
+check to each new server-side item or block lookup.
 
 XRD and Raman adapters live in this plugin. Other block types remain available
 side by side without an adapter.

@@ -1,8 +1,8 @@
 # Installation
 
-Item comparison runs trusted Python in the datalab API and trusted JavaScript in
-signed-in users' pages. Review the selected release, Python and frontend
-dependencies, lockfile, and compiled bundle before installation or upgrade.
+The tool provider runs trusted Python in the datalab API, and its frontend
+bundle runs in the signed-in datalab webapp. Review the release, Python and
+frontend dependencies, lockfile, and bundle before installation or upgrade.
 
 ## Install in datalab
 
@@ -23,12 +23,12 @@ cd pydatalab
 uv run invoke dev.install
 ```
 
-Restart a native API, or rebuild and recreate the Docker images. Sign in as a
-normal user and verify both entry points:
+Restart the datalab API, or rebuild the Docker images and recreate the
+containers. Sign in as a normal user and verify both ways to open the tool:
 
 1. Open **Tools** and choose **Item comparison**.
-2. Select 2–20 items in Samples, Inventory, or a collection and choose
-   **Compare selected**. The action is intentionally absent from Equipment.
+2. Select 2–20 items in Samples, Inventory, or a collection. In the **Actions**
+   menu, choose **Compare selected**.
 
 No plugin-specific settings or separately hosted service are required. Use
 datalab's
@@ -60,8 +60,8 @@ Commit `frontend/yarn.lock` and
 `src/datalab_item_comparison_tool/static/frontend/tool.js`.
 
 For integration testing, replace the Git source above with an editable path to
-this checkout, rerun `uv run invoke dev.install`, and restart datalab. For a
-Compose development stack, rebuild with:
+this checkout, rerun `uv run invoke dev.install`, and restart the datalab API.
+For a Compose development stack, rebuild with:
 
 ```shell
 docker compose --profile dev up --build

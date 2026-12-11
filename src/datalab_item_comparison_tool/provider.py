@@ -1,4 +1,4 @@
-"""Provider for the in-app datalab item comparison tool."""
+"""Tool provider for Item comparison, installed in the datalab API."""
 
 from pydatalab.tools import (
     InAppToolUI,
@@ -12,7 +12,7 @@ from .comparison import TOOL_BLUEPRINT, TOOL_ID
 
 
 class ItemComparisonToolProvider(ToolProvider):
-    """Expose item comparison through datalab's generic in-app tool host."""
+    """Expose Item comparison as an in-app tool in datalab."""
 
     id = TOOL_ID
     metadata = ToolMetadata(
