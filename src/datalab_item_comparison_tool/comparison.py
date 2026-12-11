@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, ValidationError, field_validator
 from pydatalab.apps import BLOCK_TYPES
 from pydatalab.blocks.base import DataBlock
 from pydatalab.bokeh_plots import DATALAB_BOKEH_THEME, selectable_axes_plot
+from pydatalab.errors import handle_http_exception
 from pydatalab.file_utils import get_file_info_by_id
 from pydatalab.logger import LOGGER
 from pydatalab.mongo import flask_mongo
@@ -33,6 +34,7 @@ MAX_PREVIEW_BYTES = 2 * 1024 * 1024
 MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 
 TOOL_BLUEPRINT = Blueprint("datalab_item_comparison_tool", __name__)
+TOOL_BLUEPRINT.register_error_handler(RequestEntityTooLarge, handle_http_exception)
 FRONTEND_DIRECTORY = Path(__file__).parent / "static" / "frontend"
 
 
@@ -244,8 +246,20 @@ def _validation_message(error: ValidationError) -> str:
 
 
 def _parse_request(model: type[PreviewRequest] | type[OverlayRequest]):
+    # Twenty block references fit in about 170 KiB even with JSON-escaped Unicode.
+    limit = 640 * 1024
+    if request.max_content_length is not None:
+        limit = min(limit, request.max_content_length)
     try:
+        if request.content_length is None:
+            # Read one extra byte to detect overflow on a lengthless stream.
+            request.max_content_length = limit + 1
+            if len(request.get_data()) > limit:
+                raise RequestEntityTooLarge
+        request.max_content_length = limit
         return model.model_validate(request.get_json(silent=True) or {})
+    except RequestEntityTooLarge:
+        raise RequestEntityTooLarge("Comparison request body is too large.") from None
     except ValidationError as exc:
         raise BadRequest(f"Invalid comparison request: {_validation_message(exc)}") from None
 

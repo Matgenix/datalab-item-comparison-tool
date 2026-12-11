@@ -26,12 +26,14 @@ regenerated state.
 Comparison requests return HTTP 413 when they exceed a fixed server-side
 budget:
 
+- 640 KiB per preview or overlay request body, before JSON parsing;
 - 20 selected blocks and 40 overlay series;
 - 100 attached files, 25 MiB per file, and 100 MiB across the request;
 - 2,000,000 DataFrame cells and 64 MiB of estimated deep DataFrame memory;
 - 2 MiB per generated preview and 10 MiB for the serialized response.
 
-The server conservatively preflights every file attached to a selected item,
+Body limits require Flask 3.1 or later in the datalab API. The server
+conservatively preflights every file attached to a selected item,
 even when a particular block may not read every attachment. An item with an
 oversized attachment therefore cannot be previewed or overlaid. These limits
 are code-level safeguards and are not configurable deployment settings.

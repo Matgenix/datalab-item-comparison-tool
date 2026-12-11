@@ -91,6 +91,43 @@ def test_preview_route_rejects_invalid_requests(tool_client):
     assert b"Invalid comparison request" in response.data
 
 
+@pytest.mark.parametrize("route", ("/previews", "/overlay"))
+def test_comparison_rejects_oversized_body_before_parsing(monkeypatch, tool_client, route):
+    def unexpected_parse(*_args, **_kwargs):
+        pytest.fail("Oversized requests must be rejected before JSON decoding")
+
+    monkeypatch.setattr(tool_client.application.json, "loads", unexpected_parse)
+    response = tool_client.post(
+        route, data=b"x" * (640 * 1024 + 1), content_type="application/json"
+    )
+
+    assert response.status_code == 413
+    assert b"Comparison request body is too large." in response.data
+
+
+def test_preview_body_limit_accepts_full_selection_with_escaped_unicode(monkeypatch, tool_client):
+    def unavailable_block(_reference):
+        raise BadRequest("Unavailable test block")
+
+    monkeypatch.setattr(comparison_module, "_load_block", unavailable_block)
+    response = tool_client.post(
+        "/previews",
+        json={
+            "blocks": [
+                {
+                    "item_id": "🧪" * 253 + f"{index:03d}",
+                    "block_id": "🧪" * 256,
+                    "label": "🧪" * 200,
+                }
+                for index in range(MAX_BLOCKS)
+            ]
+        },
+    )
+
+    assert response.status_code == 200
+    assert len(response.json["previews"]) == MAX_BLOCKS
+
+
 def test_block_lookup_always_includes_current_user_permissions(monkeypatch):
     captured_query = None
 
